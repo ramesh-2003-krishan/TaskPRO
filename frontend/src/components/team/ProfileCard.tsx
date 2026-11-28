@@ -1,18 +1,10 @@
+import { TeamMember } from "@/lib/mock";
 import { Binary } from "lucide-react";
 
-export type ProfileDetail = {
-    id : number;
-    Name : string;
-    Age : string;
-    Email : string;
-    AssignedTasks : number;
-    CompletedTasks : number;
-    University : string;
-    Profile : string;
-};
 
 type props = {
-    details : ProfileDetail[];
+    
+    details : TeamMember[];
     onDelete : (id : number) => void;
     onEdit : (id : number) => void;
 };
@@ -29,14 +21,14 @@ export default function ProfileCard({details, onDelete, onEdit}:props){
   {details.map((d, i) => {
     const values: Record<string, string | number> = {
       ID: d.id,
-      Name: d.Name,
-      Age: d.Age,
-      Email: d.Email,
-      "A-Tasks": d.AssignedTasks,
-      "C-Task": d.CompletedTasks,
-      University: d.University,
+      Name: d.name,
+      Age: d.age,
+      Email: d.email,
+      "A-Tasks": d.assignedTask,
+      "C-Task": d.completedTask,
+      University: d.university,
     };
-    const percent = d.AssignedTasks === 0 ? 0 : Math.round((d.CompletedTasks / d.AssignedTasks) * 100);
+    const percent = d.assignedTask === 0 ? 0 : Math.round((d.completedTask / d.assignedTask) * 100);
 
     return (
      
@@ -64,9 +56,9 @@ export default function ProfileCard({details, onDelete, onEdit}:props){
           className="group relative isolate overflow-hidden rounded-3xl border border-white/15 bg-white/[0.04] shadow-[0_10px_40px_-10px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.18)] transition-[transform,box-shadow] duration-300 ease-out will-change-transform hover:shadow-[0_24px_60px_-12px_rgba(99,102,241,0.45),inset_0_1px_0_rgba(255,255,255,0.25)] motion-reduce:transition-none"
         >
           
-          {d.Profile ? (
+          {d.photo ? (
             <img
-              src={d.Profile}
+              src={d.photo}
               alt=""
               aria-hidden
               className="absolute inset-0 -z-10 h-full w-full scale-150 object-cover opacity-60 blur-2xl saturate-150"
@@ -87,15 +79,15 @@ export default function ProfileCard({details, onDelete, onEdit}:props){
 
          
           <div className="relative h-48 overflow-hidden">
-            {d.Profile ? (
+            {d.photo ? (
               <img
-                src={d.Profile}
-                alt={d.Name}
+                src={d.photo}
+                alt={d.name}
                 className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
               />
             ) : (
               <div className="flex h-full w-full items-center justify-center bg-white/10 font-display text-5xl font-bold text-white/90">
-                {d.Name.charAt(0).toUpperCase()}
+                {d.name.charAt(0).toUpperCase()}
               </div>
             )}
             

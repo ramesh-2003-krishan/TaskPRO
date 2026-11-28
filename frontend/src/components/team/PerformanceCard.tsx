@@ -1,9 +1,9 @@
 
-import { ProfileDetail } from "./ProfileCard";
+import { TeamMember } from "@/lib/mock";
 import { TrendingUp, CheckCircle2, ClipboardList } from "lucide-react";
 
 type Props = {
-    members: ProfileDetail[];
+    members: TeamMember[];
 };
 
 export default function PerformanceDetail({ members }: Props) {
@@ -41,10 +41,10 @@ export default function PerformanceDetail({ members }: Props) {
 
                 {members.map((m, i) => {
                     const percent =
-                        m.AssignedTasks === 0
+                        m.assignedTask === 0
                             ? 0
                             : Math.round(
-                                (m.CompletedTasks / m.AssignedTasks) * 100
+                                (m.completedTask / m.assignedTask) * 100
                             );
 
                     return (
@@ -57,12 +57,12 @@ export default function PerformanceDetail({ members }: Props) {
                             <div className="mb-3 flex items-center justify-between gap-3">
                                 <div className="flex min-w-0 items-center gap-3">
                                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 font-semibold text-white backdrop-blur-md">
-                                        {m.Name.charAt(0).toUpperCase()}
+                                        {m.name.charAt(0).toUpperCase()}
                                     </div>
 
                                     <div className="min-w-0">
                                         <h3 className="truncate text-sm font-semibold text-white">
-                                            {m.Name}
+                                            {m.name}
                                         </h3>
                                         <p className="text-xs text-white/45">
                                             Team Member
@@ -89,12 +89,12 @@ export default function PerformanceDetail({ members }: Props) {
                             <div className="mt-3 flex items-center justify-between text-xs">
                                 <span className="flex items-center gap-1.5 text-white/50">
                                     <ClipboardList size={14} />
-                                    Assigned: {m.AssignedTasks}
+                                    Assigned: {m.assignedTask}
                                 </span>
 
                                 <span className="flex items-center gap-1.5 text-white/60">
                                     <CheckCircle2 size={14} className="text-emerald-400" />
-                                    Completed: {m.CompletedTasks}
+                                    Completed: {m.completedTask}
                                 </span>
                             </div>
                         </div>

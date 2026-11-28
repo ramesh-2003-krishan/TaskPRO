@@ -61,4 +61,92 @@ export const mockProjectCards = [
   { id: "4", name: "Design System", color: "bg-pink", openTasks: 9, progress: 30 },
 ];
 
+export interface TeamMember {
+  id: number;
+  name: string;
+  age: number;
+  email: string;
+  university: string;
+  photo: string;
+  color: string;
+  assignedTask : number;
+  completedTask: number;
+  isLoggedIn: boolean;
+}
+
+export const teamMembers: TeamMember[] = [
+  {
+    id: 1,
+    name: "Ramesh Krishan",
+    age: 23,
+    email: "ramesh@example.com",
+    university: "University of Kelaniya",
+    photo: "https://i.pravatar.cc/150?img=12",
+    color: "bg-accent",
+    assignedTask : 8,
+    completedTask: 7,
+    isLoggedIn: true,
+  },
+  {
+    id: 2,
+    name: "Kasun Perera",
+    age: 24,
+    email: "kasun@example.com",
+    university: "University of Colombo",
+    photo: "https://i.pravatar.cc/150?img=13",
+    color: "bg-blue-500",
+    assignedTask : 8,
+    completedTask: 7,
+    isLoggedIn: false,
+  },
+  {
+    id: 3,
+    name: "Tharushi Silva",
+    age: 22,
+    email: "tharushi@example.com",
+    university: "University of Sri Jayewardenepura",
+    photo: "https://i.pravatar.cc/150?img=47",
+    color: "bg-purple-500",
+    assignedTask : 8,
+    completedTask: 7,
+    isLoggedIn: false,
+  },
+  {
+    id: 4,
+    name: "Nimesh Fernando",
+    age: 25,
+    email: "nimesh@example.com",
+    university: "University of Moratuwa",
+    photo: "https://i.pravatar.cc/150?img=14",
+    color: "bg-emerald-500",
+    assignedTask : 8,
+    completedTask: 7,
+    isLoggedIn: false,
+  },
+  {
+    id: 5,
+    name: "Dinithi Jayawardena",
+    age: 23,
+    email: "dinithi@example.com",
+    university: "University of Kelaniya",
+    photo: "https://i.pravatar.cc/150?img=48",
+    color: "bg-pink-500",
+    assignedTask : 8,
+    completedTask: 7,
+    isLoggedIn: false,
+  },
+  {
+    id: 6,
+    name: "Chamod Wijesinghe",
+    age: 24,
+    email: "chamod@example.com",
+    university: "SLIIT",
+    photo: "https://i.pravatar.cc/150?img=15",
+    color: "bg-orange-500",
+    assignedTask : 8,
+    completedTask: 7,
+    isLoggedIn: false,
+  },
+];
+
 export default mockApi;
