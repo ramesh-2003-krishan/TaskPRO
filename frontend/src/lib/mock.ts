@@ -4,18 +4,40 @@ export const mockApi = {
     put: () => Promise.resolve({ data: {} }),
     delete: () => Promise.resolve({ data: {} }),
 };
-export const mockProject = [
-    {
-        id: "1",
-        name: "Project 1",
-        description: "Description for Project 1"
-    },
-    {
-        id: "2",
-        name: "Project 2",
-        description: "Description for Project 2"
-    }
+export interface Project {
+  id: string;
+  name: string;
+  description: string;
+  color: string;
+}
+
+export const projects: Project[] = [
+  {
+    id: "1",
+    name: "Platform Redesign",
+    description: "Redesign the platform with a modern, responsive UI and improved user experience.",
+    color: "bg-accent",
+  },
+  {
+    id: "2",
+    name: "Mobile App",
+    description: "Develop a user-friendly mobile application with essential task management features.",
+    color: "bg-ok",
+  },
+  {
+    id: "3",
+    name: "API Integration",
+    description: "Integrate backend APIs to connect application services and manage data efficiently.",
+    color: "bg-warn",
+  },
+  {
+    id: "4",
+    name: "Design System",
+    description: "Build a reusable design system with consistent components, colors, and typography.",
+    color: "bg-pink",
+  },
 ];
+
 export const mockUser = {
     id: "1",
     name: "John Doe",

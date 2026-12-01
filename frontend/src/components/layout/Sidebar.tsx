@@ -15,7 +15,7 @@ import{
 
 }from "lucide-react";
 
-import{mockProject, mockUser} from "@/lib/mock";
+import{projects, mockUser} from "@/lib/mock";
 
 const navigation = [
     { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
@@ -73,7 +73,7 @@ export default function Sidebar() {
           </button>
         </div>
         <ul className="space-y-0.5">
-          {mockProject.map((p) => (
+          {projects.map((p) => (
             <li key={p.id}>
               <button className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm text-muted hover:bg-white/5 hover:text-fg">
                 <span className="h-2 w-2 rounded-full bg-accent" />
