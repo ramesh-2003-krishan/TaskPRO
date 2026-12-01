@@ -1,18 +1,9 @@
 import { Star, Trash2, Edit } from "lucide-react";
 import type { Priority, Status } from "@/components/board/TaskCard";
-
-export type ListTask = {
-  id: number;
-  title: string;
-  starred: boolean;
-  project: { name: string; color: string }; 
-  priority: Priority;
-  status: Status;
-  due: string;
-};
+import { projects, type Task } from "@/lib/mock";
 
 type Props = {
-  tasks: ListTask[];
+  tasks: Task[];
   onToggleStar: (id: number) => void;
   onDelete: (id: number) => void;
   onEdit: (id: number) => void;
@@ -50,7 +41,9 @@ export default function TaskTable({ tasks, onToggleStar, onDelete, onEdit }: Pro
 
           <tbody>
             {tasks.map((t) => {
+
               const p = priorityStyle[t.priority];
+              const project = projects.find((project)=> project.id === t.projectId);
               return (
                 <tr
                   key={t.id}
@@ -78,8 +71,8 @@ export default function TaskTable({ tasks, onToggleStar, onDelete, onEdit }: Pro
                  
                   <td className="px-4 py-3.5">
                     <span className="flex items-center gap-2 text-sm text-muted">
-                      <span className={`h-1.5 w-1.5 rounded-full ${t.project.color}`} />
-                      {t.project.name}
+                      <span className={`h-1.5 w-1.5 rounded-full ${project?.color}`} />
+                      {project?.name}
                     </span>
                   </td>
 
@@ -99,7 +92,7 @@ export default function TaskTable({ tasks, onToggleStar, onDelete, onEdit }: Pro
                   </td>
 
                  
-                  <td className="px-4 py-3.5 text-sm text-muted">{t.due}</td>
+                  <td className="px-4 py-3.5 text-sm text-muted">{t.dueDate}</td>
 
                   
                   <td className="px-4 py-3.5">
