@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import TaskCard, { type BoardTask, type Status } from "@/components/board/TaskCard";
+import { tasks as mockTasks, teamMembers } from "@/lib/mock";
 
 const columns: { status: Status; dot: string }[] = [
   { status: "Backlog", dot: "bg-[#5b5b78]" },
@@ -9,12 +10,30 @@ const columns: { status: Status; dot: string }[] = [
   { status: "Done", dot: "bg-ok" },
 ];
 
-const initialTasks: BoardTask[] = [
-  { id: 1, title: "Fix crash on iOS 17 deep links", tags: ["Bug", "iOS"], priority: "High", status: "Backlog", date: "Aug 9", assignee: { initials: "SR", color: "bg-ok" } },
-  { id: 2, title: "Write API documentation", tags: ["Docs"], priority: "Low", status: "Backlog", date: "Aug 18", assignee: { initials: "RK", color: "bg-info" } },
-  { id: 3, title: "Redesign navigation architecture", tags: ["Design"], priority: "Medium", status: "In Progress", date: "Aug 10", assignee: { initials: "AP", color: "bg-accent" } },
-  { id: 4, title: "Create component library tokens", tags: ["Design"], priority: "Medium", status: "In Review", date: "Aug 14", assignee: { initials: "MC", color: "bg-pink" } },
-];
+const initialTasks: BoardTask[] = mockTasks.map((task) => {
+  const member = teamMembers.find((teamMember) => teamMember.id === task.assignedTo);
+  if (!member) {
+    throw new Error(`No team member found for task ${task.id}`);
+  }
+
+  return {
+    id: task.id,
+    title: task.title,
+    tags: task.tags,
+    priority: task.priority,
+    date: task.dueDate,
+    status: task.status,
+    assignee: {
+      initials: member.name
+        .split(/\s+/)
+        .map((namePart) => namePart[0])
+        .join("")
+        .slice(0, 2)
+        .toUpperCase(),
+      color: member.color,
+    },
+  };
+});
 
 
 export default function BoardPage() {

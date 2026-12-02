@@ -48,7 +48,7 @@ export default function TaskCard({title, tags, priority, status, date, assignee,
   }, [open]);
 
   return (
-    <div className={'rounded-xl border border-line bg-card p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/40 ${ open ? "z-30": ""}'}>
+    <div className={`rounded-xl border border-line bg-card p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/40 ${open ? "z-30" : ""}`}>
       <div className="flex items-start justify-between gap-3">
       <h3 className="text-base font-medium leading-snug">{title}</h3>
 

@@ -1,7 +1,7 @@
 "use client";
 
 import ProgressCards from "@/components/myTask/StatCards";
-import { mockProgress, mockProjectCards } from "@/lib/mock";
+import {  mockProjectCards } from "@/lib/mock";
 import MyTaskCard from "@/components/myTask/MyTaskCard"
 import {  useState,useRef } from "react";
 import ProjectPieCard from "@/components/myTask/ProjectCard";
@@ -32,14 +32,22 @@ export default function myTaskPage (){
     const deleteTask = (id: number) => setTasks((prev) => prev.filter((t) => t.id !== id));
 
     const editTask = (id: number, updatedFields: Partial<Task> = {}) => {
-      setTasks((prev) =>
-    prev.map((t) => (t.id === id ? { ...t, ...updatedFields } : t))
-  );
-};
+         setTasks((prev) =>
+           prev.map((task) => (task.id === id ? { ...task, ...updatedFields } : task)),
+                 );
+              };
+
+  const taskStatusCounts = {
+    backlog: tasks.filter((task) => task.status === "Backlog").length,
+    inProgress: tasks.filter((task) => task.status === "In Progress").length,
+    inReview: tasks.filter((task) => task.status === "In Review").length,
+    done: tasks.filter((task) => task.status === "Done").length,
+    };
+
     return(
         <div className="space-y-6">
               <section className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
-                <ProgressCards {...mockProgress}/>
+                <ProgressCards {...taskStatusCounts} />
               </section>
 
               <section className="rounded-xl border border-line bg-card p-6 transition-transform duration-100 hover:scale+[0.5] hover:shadow-lg hover:shadow-accent">
