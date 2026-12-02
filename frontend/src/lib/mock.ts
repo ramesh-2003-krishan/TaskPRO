@@ -45,16 +45,6 @@ export const mockUser = {
     plan: "Pro"
 };
 
-export const mockWeekly = [
-    { day: "Monday", completed: 5 ,Added: 2},
-    { day: "Tuesday", completed: 3 ,Added: 1},
-    { day: "Wednesday", completed: 7 ,Added: 3},
-    { day: "Thursday", completed: 2 ,Added: 0},
-    { day: "Friday", completed: 4 ,Added: 2}
-];
-
-export const mockProgress = { backlog: 10, inProgress: 5, inReview: 15, done: 3 };
-
 export const ActiveTasks = [
     {
         task: "Design new UI for the dashboard",
