@@ -2,7 +2,7 @@
 
 import PerformanceCard from "@/components/team/PerformanceCard";
 import ProfileCard from "@/components/team/ProfileCard";
-import { mockProgress, teamMembers, type TeamMember as TeamMemberData } from "@/lib/mock";
+import { tasks, teamMembers, type TeamMember as TeamMemberData } from "@/lib/mock";
 import { useState } from "react";
 
 

@@ -1,12 +1,12 @@
 "use client";
 
 import ProgressCards from "@/components/myTask/StatCards";
-import {  mockProjectCards } from "@/lib/mock";
 import MyTaskCard from "@/components/myTask/MyTaskCard"
 import {  useState,useRef } from "react";
 import ProjectPieCard from "@/components/myTask/ProjectCard";
 import OtherActivity,{type props} from "@/components/myTask/OtherActivity";
 import { tasks as mockTasks,type Task } from "@/lib/mock";
+import { projects } from "@/lib/mock";
 
 const colorOf: Record<string, string> = {
   "bg-accent": "var(--accent)",
@@ -44,6 +44,11 @@ export default function myTaskPage (){
     done: tasks.filter((task) => task.status === "Done").length,
     };
 
+    const Projects = projects.map((project) => ({
+        ...project,
+        openTasks: tasks.filter((task) => task.projectId === project.id && task.status !== "Done").length,
+      }));
+
     return(
         <div className="space-y-6">
               <section className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
@@ -58,7 +63,7 @@ export default function myTaskPage (){
               <section className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
                 <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
                      <ProjectPieCard
-                    data={mockProjectCards.map((p) => ({
+                    data={Projects.map((p) => ({
                     name: p.name,
                     value: p.openTasks,
                     color: colorOf[p.color] ?? "var(--muted)",
