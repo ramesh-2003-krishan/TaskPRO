@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { tasks, type TaskPriority, type TaskStatus } from "@/lib/mock";
 import {
   ChevronLeft,
   ChevronRight,
@@ -12,58 +13,6 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-
-type Task = {
-  id: number;
-  title: string;
-  date: string;
-  time: string;
-  status: "Completed" | "In Progress" | "Pending";
-  priority: "High" | "Medium" | "Low";
-};
-
-const tasks: Task[] = [
-  {
-    id: 1,
-    title: "Complete Dashboard UI",
-    date: "2026-11-26",
-    time: "09:00 AM",
-    status: "In Progress",
-    priority: "High",
-  },
-  {
-    id: 2,
-    title: "Team Knowledge Sharing",
-    date: "2026-11-26",
-    time: "11:30 AM",
-    status: "Completed",
-    priority: "Medium",
-  },
-  {
-    id: 3,
-    title: "Update Calendar Components",
-    date: "2026-11-27",
-    time: "10:00 AM",
-    status: "Pending",
-    priority: "High",
-  },
-  {
-    id: 4,
-    title: "Review Project Progress",
-    date: "2026-11-28",
-    time: "02:00 PM",
-    status: "In Progress",
-    priority: "Medium",
-  },
-  {
-    id: 5,
-    title: "Fix Responsive Layout",
-    date: "2026-11-30",
-    time: "04:00 PM",
-    status: "Pending",
-    priority: "Low",
-  },
-];
 
 const weekDays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -86,7 +35,7 @@ export default function CalendarPage() {
   };
 
   const selectedTasks = tasks.filter(
-    (task) => task.date === selectedDate
+    (task) => task.createdDate === selectedDate
   );
 
   const [todayString, setTodayString] = useState("");
@@ -110,20 +59,21 @@ export default function CalendarPage() {
     setCurrentDate(new Date(year, month + direction, 1));
   };
 
-  const statusColor = {
-    Completed: "bg-emerald-400",
+  const statusColor: Record<TaskStatus, string> = {
+    Backlog: "bg-gray-400",
+    Done: "bg-emerald-400",
     "In Progress": "bg-blue-400",
-    Pending: "bg-amber-400",
+    "In Review": "bg-violet-400",
   };
 
-  const priorityColor = {
+  const priorityColor: Record<TaskPriority, string> = {
     High: "text-rose-400 bg-rose-400/10",
     Medium: "text-amber-400 bg-amber-400/10",
     Low: "text-emerald-400 bg-emerald-400/10",
   };
 
   const completed = tasks.filter(
-    (task) => task.status === "Completed"
+    (task) => task.status === "Done"
   ).length;
 
   return (
@@ -289,7 +239,7 @@ export default function CalendarPage() {
                   const day = index + 1;
                   const dateString = formatDate(day);
                   const dayTasks = tasks.filter(
-                    (task) => task.date === dateString
+                    (task) => task.createdDate === dateString
                   );
 
                   const isToday = dateString === todayString;
@@ -400,7 +350,7 @@ export default function CalendarPage() {
 
                       <div className="flex items-center gap-2 text-xs text-gray-500 mt-3">
                         <Clock3 size={13} />
-                        {task.time}
+                        {task.dueDate} at {task.completedDate}
                       </div>
 
                       <div className="flex items-center justify-between mt-4 gap-2">
