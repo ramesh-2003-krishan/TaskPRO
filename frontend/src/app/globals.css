@@ -123,3 +123,57 @@ body {
     }
   }
 }
+
+/* ---- login / signup: liquid glass ---- */
+@theme {
+  --animate-liquid-a: liquid-a 20s ease-in-out infinite;
+  --animate-liquid-b: liquid-b 26s ease-in-out infinite;
+  --animate-liquid-c: liquid-c 23s ease-in-out infinite;
+  --animate-shine: shine 2.8s ease-in-out infinite;
+
+  @keyframes liquid-a {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1) rotate(0deg);
+      border-radius: 60% 40% 55% 45% / 55% 45% 60% 40%;
+    }
+    50% {
+      transform: translate(10vw, 8vh) scale(1.2) rotate(40deg);
+      border-radius: 40% 60% 45% 55% / 45% 55% 40% 60%;
+    }
+  }
+
+  @keyframes liquid-b {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1.1) rotate(0deg);
+      border-radius: 45% 55% 40% 60% / 60% 40% 55% 45%;
+    }
+    50% {
+      transform: translate(-12vw, -6vh) scale(0.9) rotate(-35deg);
+      border-radius: 58% 42% 60% 40% / 42% 58% 45% 55%;
+    }
+  }
+
+  @keyframes liquid-c {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1) rotate(0deg);
+      border-radius: 50% 50% 40% 60% / 55% 45% 55% 45%;
+    }
+    50% {
+      transform: translate(6vw, -10vh) scale(1.25) rotate(25deg);
+      border-radius: 42% 58% 55% 45% / 50% 50% 45% 55%;
+    }
+  }
+
+  @keyframes shine {
+    0% {
+      transform: translateX(-120%) skewX(-20deg);
+    }
+    60%,
+    100% {
+      transform: translateX(260%) skewX(-20deg);
+    }
+  }
+}
