@@ -172,29 +172,38 @@ export default function Sidebar() {
             )}
           </div>
           <ul className="space-y-1">
-            {projects.map((p) => (
-              <li key={p.id}>
-                <button
-                  title={expanded ? undefined : p.name}
-                  className="flex h-9 w-full items-center overflow-hidden rounded-xl border border-transparent text-left text-sm text-white/70 transition-all duration-200 hover:border-white/15 hover:bg-white/[0.08] hover:text-white"
-                >
-                  <span className="flex w-12 shrink-0 items-center justify-center">
-                    <span
-                      className={`h-2.5 w-2.5 shrink-0 rounded-full ${
-                        projectDotGlow[p.color] ?? projectDotGlow["bg-accent"]
-                      }`}
-                    />
-                  </span>
-                  <span
-                    className={`truncate whitespace-nowrap pr-3 transition-all duration-300 ${
-                      expanded ? "opacity-100" : "w-0 opacity-0"
+            {projects.map((p) => {
+              const href = `/projects/${p.id}`;
+              const active = pathname === href;
+              return (
+                <li key={p.id}>
+                  <Link
+                    title={expanded ? undefined : p.name}
+                    className={`flex h-9 w-full items-center overflow-hidden rounded-xl border text-left text-sm transition-all duration-200 ${
+                      active
+                        ? "border-white/25 bg-white/[0.12] text-white"
+                        : "border-transparent text-white/70 hover:border-white/15 hover:bg-white/[0.08] hover:text-white"
                     }`}
+                    href={href}
                   >
-                    {p.name}
-                  </span>
-                </button>
-              </li>
-            ))}
+                    <span className="flex w-12 shrink-0 items-center justify-center">
+                      <span
+                        className={`h-2.5 w-2.5 shrink-0 rounded-full ${
+                          projectDotGlow[p.color] ?? projectDotGlow["bg-accent"]
+                        }`}
+                      />
+                    </span>
+                    <span
+                      className={`truncate whitespace-nowrap pr-3 transition-all duration-300 ${
+                        expanded ? "opacity-100" : "w-0 opacity-0"
+                      }`}
+                    >
+                      {p.name}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </div>
 
