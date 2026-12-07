@@ -1,30 +1,67 @@
-import type {LucideIcon} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import LiquidGlassCard from "@/components/dashboard/LiquidGlassCard";
 
 type props = {
-    label: string;
-    value: string;
-    caption: string;
-    icon: LucideIcon;
-    tone: "accent" | "ok" | "danger";
+  label: string;
+  value: string;
+  caption: string;
+  icon: LucideIcon;
+  tone: "accent" | "ok" | "danger";
 };
 
-const tones = {
-  accent: "bg-accent/15 text-accent",
-  ok: "bg-ok/15 text-ok",
-  danger: "bg-danger/15 text-danger",
+const toneStyles = {
+  accent: {
+    iconBg: "linear-gradient(155deg, rgba(255,255,255,0.42), rgba(99,102,241,0.75))",
+    iconShadow:
+      "inset 0 1.5px 0 rgba(255,255,255,0.7), 0 10px 24px -8px rgba(99,102,241,0.85)",
+    glow: "radial-gradient(circle, rgba(99,102,241,0.55) 0%, transparent 70%)",
+    pill: "border-indigo-300/25 bg-indigo-400/15 text-indigo-100/90",
+  },
+  ok: {
+    iconBg: "linear-gradient(155deg, rgba(255,255,255,0.42), rgba(34,197,94,0.72))",
+    iconShadow:
+      "inset 0 1.5px 0 rgba(255,255,255,0.7), 0 10px 24px -8px rgba(34,197,94,0.8)",
+    glow: "radial-gradient(circle, rgba(34,197,94,0.5) 0%, transparent 70%)",
+    pill: "border-emerald-300/25 bg-emerald-400/15 text-emerald-100/90",
+  },
+  danger: {
+    iconBg: "linear-gradient(155deg, rgba(255,255,255,0.42), rgba(239,68,68,0.76))",
+    iconShadow:
+      "inset 0 1.5px 0 rgba(255,255,255,0.7), 0 10px 24px -8px rgba(239,68,68,0.8)",
+    glow: "radial-gradient(circle, rgba(239,68,68,0.5) 0%, transparent 70%)",
+    pill: "border-rose-300/25 bg-rose-400/15 text-rose-100/90",
+  },
 };
 
-export default function StatCard({label, value, caption, icon: Icon, tone}: props) {
-    return (
-        <div className="rounded-xl border border-line bg-card p-5 transition-all hover:-translate-y-1 hover:border-accent/40 hover:shadow-lg hover:shadow-accent/10">
-      <div className="flex items-start justify-between">
-        <span className="text-sm text-muted">{label}</span>
-        <div className={`flex h-9 w-9 items-center justify-center rounded-lg ${tones[tone]}`}>
-          <Icon size={17} />
+export default function StatCard({ label, value, caption, icon: Icon, tone }: props) {
+  const style = toneStyles[tone];
+
+  return (
+    <LiquidGlassCard className="p-5" glowColor={style.glow}>
+      <div className="flex items-start justify-between gap-3">
+        <span className="text-sm font-medium text-white/70">{label}</span>
+        <div
+          className="flex h-10 w-10 items-center justify-center rounded-[0.95rem] border border-white/35 text-white transition-transform duration-300 group-hover/glass:scale-105"
+          style={{
+            background: style.iconBg,
+            boxShadow: style.iconShadow,
+          }}
+        >
+          <Icon size={18} />
         </div>
       </div>
-      <div className="mt-3 font-display text-[32px] font-bold leading-none">{value}</div>
-      <div className="mt-2 text-xs text-muted">{caption}</div>
-    </div>
+
+      <div className="mt-3 font-display text-[34px] font-bold leading-none tracking-tight text-white drop-shadow-[0_2px_12px_rgba(255,255,255,0.18)]">
+        {value}
+      </div>
+
+      <div className="mt-3">
+        <span
+          className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-medium backdrop-blur-md ${style.pill}`}
+        >
+          {caption}
+        </span>
+      </div>
+    </LiquidGlassCard>
   );
 }

@@ -1,11 +1,1 @@
-{
-  "Version": 1,
-  "Hash": "sahb++dLoqbWIRcKT5vetxGZbxlyn4BQsJlI+eRkVgA=",
-  "Source": "TaskPRO.API",
-  "BasePath": "_content/TaskPRO.API",
-  "Mode": "Default",
-  "ManifestType": "Build",
-  "ReferencedProjectsConfiguration": [],
-  "DiscoveryPatterns": [],
-  "Assets": []
-}
+{"Version":1,"Hash":"9ovmVz6jmH5QJ5VzuNXwQb0Yn/tIZ40sfYJNAWzxejU=","Source":"TaskPRO.API","BasePath":"/","Mode":"Root","ManifestType":"Build","ReferencedProjectsConfiguration":[],"DiscoveryPatterns":[],"Assets":[],"Endpoints":[]}
