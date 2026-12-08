@@ -13,7 +13,9 @@ import {
   User,
   Zap,
 } from "lucide-react";
-import { projects, mockUser } from "@/lib/mock";
+import { projects as initialProjects, mockUser, type Project } from "@/lib/mock";
+import ProjectForm from "@/components/sidebar/ProjectForm";
+
 
 const navigation = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
@@ -35,6 +37,16 @@ export default function Sidebar() {
   const pathname = usePathname();
   const asideRef = useRef<HTMLElement>(null);
   const [expanded, setExpanded] = useState(false);
+  const [showProjectForm, setShowProjectForm] = useState(false);
+  const [sidebarProjects, setSidebarProjects] = useState(initialProjects);
+
+  function handleProjectCreated(project: Project) {
+    setSidebarProjects((currentProjects) => [
+      ...currentProjects.filter((current) => current.id !== project.id),
+      project,
+    ]);
+    setShowProjectForm(false);
+  }
 
   function handleMouseMove(e: React.MouseEvent<HTMLElement>) {
     const el = asideRef.current;
@@ -152,18 +164,23 @@ export default function Sidebar() {
                 <span className="whitespace-nowrap text-[11px] font-semibold tracking-wider text-white/50">
                   PROJECTS
                 </span>
+                
                 <button
                   aria-label="New project"
+                  onClick={() => setShowProjectForm(true)}
                   className="flex h-6 w-6 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white/65 transition-all hover:border-white/30 hover:bg-white/[0.15] hover:text-white"
                 >
+
                   <Plus size={13} />
                 </button>
+               
               </div>
             ) : (
               <div className="flex w-12 shrink-0 items-center justify-center">
                 <button
                   aria-label="New project"
                   title="New project"
+                  onClick={() => setShowProjectForm(true)}
                   className="flex h-6 w-6 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white/65 transition-all hover:border-white/30 hover:bg-white/[0.15] hover:text-white"
                 >
                   <Plus size={13} />
@@ -172,7 +189,7 @@ export default function Sidebar() {
             )}
           </div>
           <ul className="space-y-1">
-            {projects.map((p) => {
+            {sidebarProjects.map((p) => {
               const href = `/projects/${p.id}`;
               const active = pathname === href;
               return (
@@ -258,6 +275,12 @@ export default function Sidebar() {
           </div>
         </div>
       </aside>
+      {showProjectForm && (
+        <ProjectForm
+          onCancel={() => setShowProjectForm(false)}
+          onCreated={handleProjectCreated}
+        />
+      )}
     </div>
   );
 }
