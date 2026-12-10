@@ -130,3 +130,6 @@ C:\Projects\project 15\TaskPRO\backend\src\TaskPRO.API\obj\Debug\net8.0\rjsmcsht
 C:\Projects\project 15\TaskPRO\backend\src\TaskPRO.API\obj\Debug\net8.0\staticwebassets.build.json.cache
 C:\Projects\project 15\TaskPRO\backend\src\TaskPRO.API\obj\Debug\net8.0\staticwebassets.build.endpoints.json
 C:\Projects\project 15\TaskPRO\backend\src\TaskPRO.API\obj\Debug\net8.0\swae.build.ex.cache
+C:\Projects\project 15\TaskPRO\backend\src\TaskPRO.API\bin\Debug\net8.0\DocumentFormat.OpenXml.dll
+C:\Projects\project 15\TaskPRO\backend\src\TaskPRO.API\bin\Debug\net8.0\DocumentFormat.OpenXml.Framework.dll
+C:\Projects\project 15\TaskPRO\backend\src\TaskPRO.API\bin\Debug\net8.0\System.IO.Packaging.dll

@@ -9,7 +9,7 @@ namespace TaskPRO.Application.features.ActivityLogs.DTOs
         public string UserName { get; set; } = null!;
         public string Action { get; set; }= null!;
         public string EntityName { get; set; }= null!;
-        public Guid? EntityId { get; set; }
+        public string? EntityId { get; set; }
         public DateTime Timestamp { get; set; }
         public DateTime CreatedAt { get; set; }
         public IEnumerable<string> Details { get; set; } = new List<string>();

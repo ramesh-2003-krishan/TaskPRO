@@ -25,6 +25,7 @@ public class AppDBContext : DbContext, IAppDbContext
     public DbSet<Notification> Notifications { get; set; }
     public DbSet<ActivityLog> ActivityLogs { get; set; }
     public DbSet<SubTask> SubTasks { get; set; }
+    public DbSet<TaskAutomation> TaskAutomations { get; set; }
    
    
 
@@ -144,6 +145,13 @@ public class AppDBContext : DbContext, IAppDbContext
             .WithMany()
             .HasForeignKey(ta => ta.UploadedByUserId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<TaskAutomation>()
+            .HasOne(automation => automation.TaskItem)
+            .WithOne()
+            .HasForeignKey<TaskAutomation>(ta => ta.TaskItemId)
+            .OnDelete(DeleteBehavior.Cascade);
+
 
         modelBuilder.Entity<ActivityLog>().HasIndex(al => new { al.UserId, al.Entity, al.EntityId, al.Action, al.ProjectId }).IsUnique(false);
         modelBuilder.Entity<Notification>().HasIndex(n => new { n.UserId, n.IsRead }).IsUnique(false);

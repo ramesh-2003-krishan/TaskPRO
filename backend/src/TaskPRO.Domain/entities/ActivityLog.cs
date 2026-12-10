@@ -12,7 +12,7 @@ namespace TaskPRO.Domain.entities
         public String Entity { get; set; } = string.Empty;
         public Guid? ProjectId { get; set; }
         public String? Details { get; set; }
-        public Guid? EntityId { get; set; }
+        public String? EntityId { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         
     }

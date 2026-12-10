@@ -51,6 +51,12 @@ namespace TaskPRO.Infrastructure.Data.Migrations
                     b.Property<int>("TaskItemId")
                         .HasColumnType("integer");
 
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("UploadedAt")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<Guid>("UploadedByUserId")
                         .HasColumnType("uuid");
 
@@ -100,8 +106,8 @@ namespace TaskPRO.Infrastructure.Data.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<int?>("EntityId")
-                        .HasColumnType("integer");
+                    b.Property<string>("EntityId")
+                        .HasColumnType("text");
 
                     b.Property<Guid?>("ProjectId")
                         .HasColumnType("uuid");
@@ -310,6 +316,51 @@ namespace TaskPRO.Infrastructure.Data.Migrations
                     b.HasIndex("TaskItemId");
 
                     b.ToTable("SubTasks");
+                });
+
+            modelBuilder.Entity("TaskPRO.Domain.entities.TaskAutomation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("DraftAttachmentId")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("Enabled")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("ErrorMessage")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Instructions")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int?>("ReminderNotificationId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("ReminderSentAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("TaskItemId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("WaitMinutes")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TaskItemId")
+                        .IsUnique();
+
+                    b.ToTable("TaskAutomations");
                 });
 
             modelBuilder.Entity("TaskPRO.Domain.entities.TaskComment", b =>
@@ -544,6 +595,17 @@ namespace TaskPRO.Infrastructure.Data.Migrations
                     b.HasOne("TaskPRO.Domain.entities.TaskItem", "TaskItem")
                         .WithMany("SubTasks")
                         .HasForeignKey("TaskItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("TaskItem");
+                });
+
+            modelBuilder.Entity("TaskPRO.Domain.entities.TaskAutomation", b =>
+                {
+                    b.HasOne("TaskPRO.Domain.entities.TaskItem", "TaskItem")
+                        .WithOne()
+                        .HasForeignKey("TaskPRO.Domain.entities.TaskAutomation", "TaskItemId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 

@@ -31,7 +31,7 @@ namespace TaskPRO.Infrastructure.services
         public async Task<IEnumerable<ActivityLogResponse>> GetByProjectAsync(string entityName, string entityId, CancellationToken ct = default)
         {
             var activityLogs = await _dbContext.ActivityLogs
-                .Where(a => a.Entity == entityName && a.EntityId.ToString() == entityId)
+                .Where(a => a.Entity == entityName && a.EntityId == entityId)
                 .Select(a => new ActivityLogResponse
                 {
                     Id = a.Id,
@@ -69,7 +69,7 @@ namespace TaskPRO.Infrastructure.services
                 UserId = Guid.Parse(userId),
                 Action = action,
                 Entity = entityName,
-                EntityId = Guid.Parse(entityId),
+                EntityId = entityId,
                 CreatedAt = DateTime.UtcNow
             };
 
