@@ -1,0 +1,110 @@
+using Microsoft.EntityFrameworkCore;
+using TaskPRO.Application.common.interfaces;
+using TaskPRO.Domain.entities;
+using TaskPRO.Domain.enums;
+using TaskPRO.Infrastructure.Data;
+
+namespace TaskPRO.Infrastructure.services
+{
+    public class AutomationService : ITaskAutomationService
+    {
+        private readonly AppDBContext _db;
+        private readonly ICloudeService _claude;
+        private readonly IFileStorageService _storage;
+
+        public AutomationService(AppDBContext db, ICloudeService claude, IFileStorageService storage)
+        {
+            _db = db; _claude = claude; _storage = storage;
+        }
+
+        public async Task GenerateDraftAsync(int taskId, CancellationToken ct = default)
+        {
+            var auto = await _db.TaskAutomations
+                .Include(a => a.TaskItem).ThenInclude(t => t!.Attachments)
+                .FirstOrDefaultAsync(a => a.TaskItemId == taskId, ct)
+                ?? throw new KeyNotFoundException("No automation for this task.");
+
+            var task = auto.TaskItem!;
+            var owner = task.AssignedToUserId ?? task.CreatedByUserId;
+
+            auto.Status = "Running";
+            auto.ErrorMessage = null;
+            await _db.SaveChangesAsync(ct);
+
+            try
+            {
+                
+                var files = new List<CloudeFile>();
+                foreach (var a in task.Attachments.Where(x => !x.FileName.StartsWith("Claude draft")))
+                {
+                    await using var stream = await _storage.OpenReadAsync(a.FilePath, ct);
+                    using var ms = new MemoryStream();
+                    await stream.CopyToAsync(ms, ct);
+                    files.Add(new CloudeFile(a.FileName, a.ContentType, ms.ToArray()));
+                }
+
+               
+                var prompt = $"""
+                    Task title: {task.Title}
+                    Task details: {task.Description}
+                    Due date: {task.DueDate:yyyy-MM-dd}
+
+                    Extra notes from the student:
+                    {auto.Instructions}
+
+                    Use the attached files from the lecturer. Write the complete assignment now.
+                    """;
+
+               
+                var text = await _claude.WriteDraftFileAsync(prompt, files, ct);
+
+               
+                var fileName = $"Claude draft - {task.Title}.docx";
+                var bytes = DocxMaker.Make(task.Title, text);
+                using var docStream = new MemoryStream(bytes);
+                var path = await _storage.SaveAsync(docStream, fileName, $"tasks/{taskId}", ct);
+
+                var attachment = new TaskAttachment
+                {
+                    FileName = fileName,
+                    FilePath = path,
+                    ContentType = "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                    SizeBytes = bytes.Length,
+                    TaskItemId = taskId,
+                    UploadedByUserId = owner
+                };
+                _db.TaskAttachments.Add(attachment);
+                await _db.SaveChangesAsync(ct);
+
+               
+                auto.DraftAttachmentId = attachment.Id;
+                auto.Status = "Ready";
+                _db.Notifications.Add(new Notification
+                {
+                    UserId = owner,
+                    Title = "Draft ready",
+                    Message = $"Claude finished a draft for \"{task.Title}\". Please check it before you submit.",
+                    Type = NotificationType.System,
+                    ProjectId = task.ProjectId,
+                    TaskItemId = taskId
+                });
+                await _db.SaveChangesAsync(ct);
+            }
+            catch (Exception ex)
+            {
+                auto.Status = "Failed";
+                auto.ErrorMessage = ex.Message;
+                _db.Notifications.Add(new Notification
+                {
+                    UserId = owner,
+                    Title = "Draft failed",
+                    Message = $"Claude could not finish the draft for \"{task.Title}\". Please do it yourself or try again.",
+                    Type = NotificationType.System,
+                    ProjectId = task.ProjectId,
+                    TaskItemId = taskId
+                });
+                await _db.SaveChangesAsync(ct);
+            }
+        }
+    }
+}
