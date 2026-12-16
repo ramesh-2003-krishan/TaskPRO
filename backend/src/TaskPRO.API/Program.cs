@@ -14,6 +14,7 @@ using TaskPRO.Application.features.SubTask.Validators;
 using TaskPRO.Application.features.SubTask.Interfaces;
 using TaskPRO.Application.features.SubTask.Service;
 using TaskPRO.Infrastructure.Storage;
+using TaskPRO.Application.features.Task.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 var jwtKey = builder.Configuration["Jwt:SecretKey"]
