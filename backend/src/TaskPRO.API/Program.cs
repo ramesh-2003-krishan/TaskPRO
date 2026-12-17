@@ -16,6 +16,7 @@ using TaskPRO.Application.features.SubTask.Service;
 using TaskPRO.Infrastructure.Storage;
 using TaskPRO.Application.features.Task.Interfaces;
 
+
 var builder = WebApplication.CreateBuilder(args);
 var jwtKey = builder.Configuration["Jwt:SecretKey"]
     ?? throw new InvalidOperationException("JWT configuration is missing: Jwt:SecretKey");
@@ -118,7 +119,7 @@ builder.Services.Configure<LocalFileStorageService>(builder.Configuration.GetSec
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddScoped<IProjectService, ProjectService>();
 builder.Services.AddScoped<IProjectAuthorizationService, ProjectAuthorizationService>();
-
+builder.Services.AddHttpClient<ICloudeService, ClaudeService>();
 builder.Services.AddAuthentication(option =>
 {
     option.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
