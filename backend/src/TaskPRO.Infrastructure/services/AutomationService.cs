@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using TaskPRO.Application.common.interfaces;
+using TaskPRO.Application.features.TaskAutomation.DTOs;
 using TaskPRO.Domain.entities;
 using TaskPRO.Domain.enums;
 using TaskPRO.Infrastructure.Data;
@@ -17,7 +18,37 @@ namespace TaskPRO.Infrastructure.services
             _db = db; _claude = claude; _storage = storage;
         }
 
-        public async Task GenerateDraftAsync(int taskId, CancellationToken ct = default)
+        public async Task<bool> ConfigureAsync(
+            int taskId,
+            ConfigureTaskAutomationRequest request,
+            CancellationToken ct = default)
+        {
+            var taskExists = await _db.Tasks.AnyAsync(task => task.Id == taskId, ct);
+            if (!taskExists)
+            {
+                return false;
+            }
+
+            var automation = await _db.TaskAutomations
+                .FirstOrDefaultAsync(item => item.TaskItemId == taskId, ct);
+
+            if (automation == null)
+            {
+                automation = new TaskAutomation { TaskItemId = taskId };
+                _db.TaskAutomations.Add(automation);
+            }
+
+            automation.Enabled = request.Enabled;
+            automation.Instructions = request.Instructions.Trim();
+            automation.WaitMinutes = request.WaitMinutes;
+            automation.Status = "Waiting";
+            automation.ErrorMessage = null;
+
+            await _db.SaveChangesAsync(ct);
+            return true;
+        }
+
+        public async Task<bool> GenerateDraftAsync(int taskId, CancellationToken ct = default)
         {
             var auto = await _db.TaskAutomations
                 .Include(a => a.TaskItem).ThenInclude(t => t!.Attachments)
@@ -89,6 +120,7 @@ namespace TaskPRO.Infrastructure.services
                     TaskItemId = taskId
                 });
                 await _db.SaveChangesAsync(ct);
+                return true;
             }
             catch (Exception ex)
             {
@@ -104,6 +136,7 @@ namespace TaskPRO.Infrastructure.services
                     TaskItemId = taskId
                 });
                 await _db.SaveChangesAsync(ct);
+                return false;
             }
         }
     }

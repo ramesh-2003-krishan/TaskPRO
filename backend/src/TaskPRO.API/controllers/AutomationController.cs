@@ -1,0 +1,96 @@
+using Microsoft.AspNetCore.Mvc;
+using TaskPRO.Application.common.interfaces;
+using Microsoft.AspNetCore.Authorization;
+using TaskPRO.Application.features.TaskAutomation.DTOs;
+using TaskPRO.Application.interfaces;
+
+namespace TaskPRO.API.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    [Authorize]
+    public class AutomationController : ControllerBase
+    {
+        private readonly ITaskAutomationService _taskAutomationService;
+        private readonly ITaskAccessService _taskAccessService;
+        private readonly ICurrentUserService _currentUserService;
+
+        public AutomationController(
+            ITaskAutomationService taskAutomationService,
+            ITaskAccessService taskAccessService,
+            ICurrentUserService currentUserService)
+        {
+            _taskAutomationService = taskAutomationService;
+            _taskAccessService = taskAccessService;
+            _currentUserService = currentUserService;
+        }
+
+        [HttpPost("tasks/{taskId:int}/automation")]
+        public async Task<IActionResult> ConfigureAsync(
+            int taskId,
+            [FromBody] ConfigureTaskAutomationRequest request,
+            CancellationToken ct)
+        {
+            if (taskId <= 0)
+            {
+                return BadRequest(new { Message = "Invalid task ID." });
+            }
+
+            var userId = _currentUserService.UserId;
+            if (userId == null)
+            {
+                return Unauthorized();
+            }
+
+            if (!await _taskAccessService.HasAccessToTaskAsync(taskId, userId.Value, ct))
+            {
+                return NotFound(new { Message = "Task not found." });
+            }
+
+            var configured = await _taskAutomationService.ConfigureAsync(taskId, request, ct);
+            if (!configured)
+            {
+                return NotFound(new { Message = "Task not found." });
+            }
+
+            return Ok(new { Message = "Task automation configured successfully." });
+        }
+
+        [HttpPost("tasks/{taskId:int}/generate-draft")]
+        public async Task<IActionResult> GenerateDraftAsync(int taskId, CancellationToken ct)
+        {
+            if (taskId <= 0)
+            {
+                return BadRequest(new { Message = "Invalid task ID." });
+            }
+
+            var userId = _currentUserService.UserId;
+            if (userId == null)
+            {
+                return Unauthorized();
+            }
+
+            if (!await _taskAccessService.HasAccessToTaskAsync(taskId, userId.Value, ct))
+            {
+                return NotFound(new { Message = "Task not found." });
+            }
+
+            try
+            {
+                var generated = await _taskAutomationService.GenerateDraftAsync(taskId, ct);
+                if (!generated)
+                {
+                    return StatusCode(
+                        StatusCodes.Status502BadGateway,
+                        new { Message = "Draft generation failed. Check the automation status and error message." });
+                }
+            }
+            catch (KeyNotFoundException)
+            {
+                return NotFound(new { Message = "Configure automation for this task first." });
+            }
+
+            return Ok(new { Message = "Draft generated successfully." });
+        }
+    }
+}

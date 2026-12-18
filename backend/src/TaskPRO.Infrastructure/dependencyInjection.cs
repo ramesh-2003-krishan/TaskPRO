@@ -47,6 +47,7 @@ public static class DependencyInjection
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<ITaskRepository, TaskRepository>();
         services.AddScoped<ITaskService, TaskServices>();
+        services.AddScoped<ITaskAccessService, TaskAccessService>();
         services.AddScoped<TaskPRO.Application.features.Projects.Interfaces.IProjectRepository, TaskPRO.Infrastructure.repositories.ProjectRepository>();
         services.AddScoped<ITaskCommentRepository, TaskCommentRepository>();
         services.AddScoped<ITaskCommentService, TaskCommentService>();
@@ -66,6 +67,7 @@ public static class DependencyInjection
         services.AddScoped<IActivityLogService, ActivityLogService>();
         services.AddScoped<ITaskAttachmentService, TaskAttachmentService>();
         services.AddScoped<IFileStorageService, LocalFileStorageService>();
+        services.AddScoped<ITaskAutomationService, AutomationService>();
 
         return services;
     }
