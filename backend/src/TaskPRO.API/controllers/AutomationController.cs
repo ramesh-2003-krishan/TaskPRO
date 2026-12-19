@@ -47,7 +47,7 @@ namespace TaskPRO.API.Controllers
                 return NotFound(new { Message = "Task not found." });
             }
 
-            var configured = await _taskAutomationService.ConfigureAsync(taskId, request, ct);
+            var configured = await _taskAutomationService.ConfigureAsync(taskId, userId.Value, request, ct);
             if (!configured)
             {
                 return NotFound(new { Message = "Task not found." });
@@ -77,7 +77,7 @@ namespace TaskPRO.API.Controllers
 
             try
             {
-                var generated = await _taskAutomationService.GenerateDraftAsync(taskId, ct);
+                var generated = await _taskAutomationService.GenerateDraftAsync(taskId, userId.Value, ct);
                 if (!generated)
                 {
                     return StatusCode(

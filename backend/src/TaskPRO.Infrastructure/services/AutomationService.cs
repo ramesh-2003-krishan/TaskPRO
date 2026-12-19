@@ -1,3 +1,4 @@
+using DocumentFormat.OpenXml.Office2010.Excel;
 using Microsoft.EntityFrameworkCore;
 using TaskPRO.Application.common.interfaces;
 using TaskPRO.Application.features.TaskAutomation.DTOs;
@@ -20,11 +21,18 @@ namespace TaskPRO.Infrastructure.services
 
         public async Task<bool> ConfigureAsync(
             int taskId,
+            Guid createdById,
             ConfigureTaskAutomationRequest request,
             CancellationToken ct = default)
         {
             var taskExists = await _db.Tasks.AnyAsync(task => task.Id == taskId, ct);
             if (!taskExists)
+            {
+                return false;
+            }
+
+            var task = await _db.Tasks.FirstOrDefaultAsync(task => task.Id == taskId && task.CreatedByUserId == createdById, ct);
+            if (task == null)
             {
                 return false;
             }

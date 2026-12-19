@@ -6,8 +6,9 @@ namespace TaskPRO.Application.common.interfaces
     {
         Task<bool> ConfigureAsync(
             int taskId,
+            Guid createdById,
             ConfigureTaskAutomationRequest request,
             CancellationToken ct = default);
-        Task<bool> GenerateDraftAsync(int taskId, CancellationToken ct = default);
+        Task<bool> GenerateDraftAsync(int taskId, Guid createdById, CancellationToken ct = default);
     }
 }
