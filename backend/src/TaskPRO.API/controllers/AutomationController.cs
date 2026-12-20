@@ -92,5 +92,33 @@ namespace TaskPRO.API.Controllers
 
             return Ok(new { Message = "Draft generated successfully." });
         }
+
+        [HttpGet("tasks/{taskId:int}/automation")]
+        public async Task<IActionResult> GetAutomationAsync(int taskId, CancellationToken ct)
+        {
+            if (taskId <= 0)
+            {
+                return BadRequest(new { Message = "Invalid task ID." });
+            }
+
+            var userId = _currentUserService.UserId;
+            if (userId == null)
+            {
+                return Unauthorized();
+            }
+
+            if (!await _taskAccessService.HasAccessToTaskAsync(taskId, userId.Value, ct))
+            {
+                return NotFound(new { Message = "Task not found." });
+            }
+
+            var status = await _taskAutomationService.GetAutomationAsync(taskId, userId.Value, ct);
+            if (status == null)
+            {
+                return NotFound(new { Message = "No automation configured for this task." });
+            }
+
+            return Ok(status);
+        }
     }
 }

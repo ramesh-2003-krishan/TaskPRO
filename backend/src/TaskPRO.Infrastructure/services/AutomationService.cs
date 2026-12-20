@@ -56,7 +56,7 @@ namespace TaskPRO.Infrastructure.services
             return true;
         }
 
-        public async Task<bool> GenerateDraftAsync(int taskId, CancellationToken ct = default)
+        public async Task<bool> GenerateDraftAsync(int taskId, Guid createdById, CancellationToken ct = default)
         {
             var auto = await _db.TaskAutomations
                 .Include(a => a.TaskItem).ThenInclude(t => t!.Attachments)
@@ -146,6 +146,19 @@ namespace TaskPRO.Infrastructure.services
                 await _db.SaveChangesAsync(ct);
                 return false;
             }
+        }
+
+        public async Task<bool> GetAutomationAsync(int taskId, Guid createdById, CancellationToken ct = default)
+        {
+            var automation = await _db.TaskAutomations
+                .FirstOrDefaultAsync(a => a.TaskItemId == taskId, ct);
+
+            if (automation == null)
+            {
+                return false;
+            }
+
+            return true;
         }
     }
 }
