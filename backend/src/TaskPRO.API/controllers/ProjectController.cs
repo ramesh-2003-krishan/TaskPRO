@@ -23,19 +23,30 @@ namespace TaskPRO.API.controllers
             _currentUserService = currentUserService;
         }
 
-        [HttpPost]
-        public async Task<ActionResult<ProjectResponse>> CreateProject([FromBody] CreateProjectRequest request)
-        {
-            var currentUserId = _currentUserService.UserId;
-            if (currentUserId == null)
-            {
-                return Unauthorized();
-            }
+      
+[HttpPost]
+public async Task<ActionResult<ProjectResponse>> CreateProject(
+    [FromBody] CreateProjectRequest request)
+{
+    var currentUserId = _currentUserService.UserId;
 
-            var response = await _projectService.CreateProjectAsync(currentUserId.Value, request);
+    if (currentUserId == null)
+    {
+        return Unauthorized();
+    }
 
-            return CreatedAtAction(nameof(CreateProject), new { id = response.Id }, response);
-        }
+    var response = await _projectService.CreateProjectAsync(
+        currentUserId.Value,
+        request
+    );
+
+    return CreatedAtAction(
+        nameof(CreateProject),
+        new { id = response.Id },
+        response
+    );
+}
+
 
         [HttpGet("{projectId}")]
         public async Task<ActionResult<ProjectDetailResponse>> GetProjectById(Guid projectId)
