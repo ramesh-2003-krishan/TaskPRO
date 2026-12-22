@@ -58,7 +58,7 @@ namespace TaskPRO.API.Workers
                     TaskItemId = t.Id
                 };
                 db.Notifications.Add(n);
-                await db.SaveChangesAsync(ct);          // now n.Id exists
+                await db.SaveChangesAsync(ct);         
                 a.ReminderNotificationId = n.Id;
                 a.ReminderSentAt = DateTime.UtcNow;
                 await db.SaveChangesAsync(ct);

@@ -15,6 +15,7 @@ using TaskPRO.Application.features.SubTask.Interfaces;
 using TaskPRO.Application.features.SubTask.Service;
 using TaskPRO.Infrastructure.Storage;
 using TaskPRO.Application.features.Task.Interfaces;
+using TaskPRO.API.Workers;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -119,6 +120,7 @@ builder.Services.Configure<LocalFileStorageService>(builder.Configuration.GetSec
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddScoped<IProjectService, ProjectService>();
 builder.Services.AddScoped<IProjectAuthorizationService, ProjectAuthorizationService>();
+builder.Services.AddHostedService<AutomationWorker>();
 builder.Services.AddHttpClient<ICloudeService, ClaudeService>();
 builder.Services.AddAuthentication(option =>
 {
