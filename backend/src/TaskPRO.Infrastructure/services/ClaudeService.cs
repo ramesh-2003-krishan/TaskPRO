@@ -7,16 +7,13 @@ using TaskPRO.Application.common.interfaces;
 
 namespace TaskPRO.Infrastructure.services
 {
-    public class ClaudeService : ICloudeService
+    public class ClaudeService : IAiService
     {
+        public string Name => "Claude Service";
         private readonly HttpClient _http;
         private readonly string _model;
 
-        private const string SystemPrompt =
-            "You help a university student write a FIRST DRAFT of an assignment. " +
-            "Follow the lecturer's instructions and marking rules exactly. " +
-            "Never invent references or facts; if you are unsure, say so in a short note at the end. " +
-            "Use headings with '#'. Start with the line 'DRAFT - review before submitting'.";
+        public string SystemPrompt => AiPrompt.System;
 
         public ClaudeService(HttpClient http, IConfiguration config)
         {
@@ -28,7 +25,7 @@ namespace TaskPRO.Infrastructure.services
             _http.DefaultRequestHeaders.Add("anthropic-version", "2026-10-21");
         }
 
-        public async Task<string> WriteDraftFileAsync(string prompt, IEnumerable<CloudeFile> files, CancellationToken ct = default)
+        public async Task<string> WriteDraftFileAsync(string prompt, IEnumerable<AiFile> files, CancellationToken ct = default)
         {
             var content = new List<object>();
 
@@ -57,7 +54,7 @@ namespace TaskPRO.Infrastructure.services
         }
 
         
-        private static string ReadAsText(CloudeFile f)
+        private static string ReadAsText(AiFile f)
         {
             if (f.ContentType.Contains("wordprocessingml"))
             {
