@@ -121,7 +121,7 @@ builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddScoped<IProjectService, ProjectService>();
 builder.Services.AddScoped<IProjectAuthorizationService, ProjectAuthorizationService>();
 builder.Services.AddHostedService<AutomationWorker>();
-builder.Services.AddHttpClient<ICloudeService, ClaudeService>();
+builder.Services.AddHttpClient<IAiService, ClaudeService>();
 builder.Services.AddAuthentication(option =>
 {
     option.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;

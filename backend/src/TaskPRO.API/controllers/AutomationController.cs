@@ -56,9 +56,11 @@ namespace TaskPRO.API.Controllers
             return Ok(new { Message = "Task automation configured successfully." });
         }
 
-        [HttpPost("tasks/{taskId:int}/generate-draft")]
+        [HttpPost("tasks/{taskId:int}/generate-draft/")]
         public async Task<IActionResult> GenerateDraftAsync(int taskId, CancellationToken ct)
         {
+            
+
             if (taskId <= 0)
             {
                 return BadRequest(new { Message = "Invalid task ID." });
