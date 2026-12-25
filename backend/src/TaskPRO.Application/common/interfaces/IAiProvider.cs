@@ -6,6 +6,6 @@ namespace TaskPRO.Application.common.interfaces
     {
         string Name { get; }
         Task<string> WriteDraftFileAsync(string prompt,IEnumerable<AiFile> files, CancellationToken ct = default);
-        Task<string> GetAiProviders(CancellationToken ct = default);
+        
     }
 }

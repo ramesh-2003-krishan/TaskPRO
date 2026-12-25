@@ -11,10 +11,10 @@ namespace TaskPRO.Infrastructure.services
     public class AutomationService : ITaskAutomationService
     {
         private readonly AppDBContext _db;
-        private readonly ICloudeService _claude;
+        private readonly IAiService _claude;
         private readonly IFileStorageService _storage;
 
-        public AutomationService(AppDBContext db, ICloudeService claude, IFileStorageService storage)
+        public AutomationService(AppDBContext db, IAiService claude, IFileStorageService storage)
         {
             _db = db; _claude = claude; _storage = storage;
         }
@@ -73,13 +73,13 @@ namespace TaskPRO.Infrastructure.services
             try
             {
                 
-                var files = new List<CloudeFile>();
+                var files = new List<AiFile>();
                 foreach (var a in task.Attachments.Where(x => !x.FileName.StartsWith("Claude draft")))
                 {
                     await using var stream = await _storage.OpenReadAsync(a.FilePath, ct);
                     using var ms = new MemoryStream();
                     await stream.CopyToAsync(ms, ct);
-                    files.Add(new CloudeFile(a.FileName, a.ContentType, ms.ToArray()));
+                    files.Add(new AiFile(a.FileName, a.ContentType, ms.ToArray()));
                 }
 
                
@@ -146,6 +146,11 @@ namespace TaskPRO.Infrastructure.services
                 await _db.SaveChangesAsync(ct);
                 return false;
             }
+        }
+
+        public async Task<string> GetAiProviders(CancellationToken ct = default)
+        {
+            return await GetAiProviders(ct);
         }
 
         public async Task<bool> GetAutomationAsync(int taskId, Guid createdById, CancellationToken ct = default)

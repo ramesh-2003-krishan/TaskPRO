@@ -131,7 +131,7 @@ namespace TaskPRO.API.Controllers
         [Authorize]
         public IActionResult GetAiProviders()
         {
-            var providers = _aiService.GetAiProviders();
+            var providers = _taskAutomationService.GetAiProviders();
             return Ok(providers);
         }
     }

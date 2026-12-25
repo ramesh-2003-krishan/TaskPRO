@@ -12,5 +12,6 @@ namespace TaskPRO.Application.common.interfaces
         Task<bool> GenerateDraftAsync(int taskId, Guid createdById, CancellationToken ct = default);
 
         Task<bool> GetAutomationAsync(int taskId, Guid createdById, CancellationToken ct = default);
+        Task<string> GetAiProviders(CancellationToken ct = default);
     }
 }
