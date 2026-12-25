@@ -15,14 +15,18 @@ namespace TaskPRO.API.Controllers
         private readonly ITaskAccessService _taskAccessService;
         private readonly ICurrentUserService _currentUserService;
 
+        private readonly IAiService _aiService;
+
         public AutomationController(
             ITaskAutomationService taskAutomationService,
             ITaskAccessService taskAccessService,
-            ICurrentUserService currentUserService)
+            ICurrentUserService currentUserService,
+            IAiService aiService)
         {
             _taskAutomationService = taskAutomationService;
             _taskAccessService = taskAccessService;
             _currentUserService = currentUserService;
+            _aiService = aiService;
         }
 
         [HttpPost("tasks/{taskId:int}/automation")]
@@ -121,6 +125,14 @@ namespace TaskPRO.API.Controllers
             }
 
             return Ok(status);
+        }
+
+        [HttpGet("/api/ai/providers")]
+        [Authorize]
+        public IActionResult GetAiProviders()
+        {
+            var providers = _aiService.GetAiProviders();
+            return Ok(providers);
         }
     }
 }
