@@ -52,6 +52,12 @@ namespace TaskPRO.Infrastructure.services
             return sb.ToString();
 }
 
+        public async Task<string> GetAiProviders(CancellationToken ct = default)
+        {
+            var providers = new List<string> { "OpenAI", "Claude" };
+            return await Task.FromResult(string.Join(", ", providers));
+        }
+
         private static string ReadAsText(AiFile f)
         {
             if (f.ContentType.Contains("wordprocessingml"))
