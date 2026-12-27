@@ -30,12 +30,8 @@ namespace TaskPRO.Infrastructure.services
 
             foreach (var f in files)
             {
-                if (f.ContentType == "application/pdf")
-                    content.Add(new { type = "document", source = new { type = "base64", media_type = "application/pdf", data = Convert.ToBase64String(f.Bytes) } });
-                else if (f.ContentType.StartsWith("image/"))
-                    content.Add(new { type = "image", source = new { type = "base64", media_type = f.ContentType, data = Convert.ToBase64String(f.Bytes) } });
-                else
-                    content.Add(new { type = "text", text = $"File: {f.name}\n{ReadAsText(f)}" });
+                var extractedText = FileText.ReadAsText(f);
+                content.Add(new { type = "text", text = $"File: {f.name}\n{extractedText}" });
             }
             content.Add(new { type = "text", text = prompt });
 
