@@ -487,4 +487,32 @@ export const tasks: Task[] = [
   },
 ];
 
+export const AiAgent = [
+  {
+    agent : "Claude",
+    progress : "97%",
+    activity : "Clearing Documents"
+  },
+  {
+    agent : "ChatGPT",
+    progress : "0%",
+    activity : "No Activity Progressing"
+  },
+  {
+    agent : "GrokAI",
+    progress : "10%",
+    activity : "Creating Presentration"
+  },
+  {
+    agent : "KimiAI",
+    progress : "0%",
+    activity : "No Activity Progressing"
+  },
+  {
+    agent : "DeepSeek",
+    progress : "15%",
+    activity : "Making Report for Presentation"
+  }
+];
+
 export default mockApi;

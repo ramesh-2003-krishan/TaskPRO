@@ -12,6 +12,7 @@ import {
   Settings,
   User,
   Zap,
+  Ghost,
 } from "lucide-react";
 import { projects as initialProjects, mockUser, type Project } from "@/lib/mock";
 import ProjectForm from "@/components/sidebar/ProjectForm";
@@ -24,6 +25,7 @@ const navigation = [
   { name: "Team", href: "/team", icon: User },
   { name: "Calendar", href: "/calendar", icon: Calendar },
   { name: "Settings", href: "/settings", icon: Settings },
+  { name: "Agents", href: "/agents", icon: Ghost },
 ];
 
 const projectDotGlow: Record<string, string> = {
