@@ -7,6 +7,14 @@ import { div } from "framer-motion/client";
 import { checkPrime } from "crypto";
 import { Ghost } from "lucide-react";
 
+const place = [
+  "xl:col-start-3 xl:col-span-3 xl:row-start-1", 
+  "xl:col-start-2 xl:col-span-1 xl:row-start-2", 
+  "xl:col-start-6 xl:col-span-3 xl:row-start-2", 
+  "xl:col-start-1 xl:col-span-1 xl:row-start-3", 
+  "xl:col-start-9 xl:col-span-1 xl:row-start-3", 
+]
+
 export default function AgentPage(){
     return(
         <div className="relative -m-6 min-h-[calc(100%+3rem)] overflow-x-clip bg-[#070614] p-6">
@@ -21,8 +29,10 @@ export default function AgentPage(){
            <div className="relative z-10 space-y-6">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 {AiAgent
-                .map((AiAgent) => (
+                .map((AiAgent,i) => (
+                    <div key={i} className={place[i] ?? "xl:col-span-4"}>
                     <AgentPlatform agent={AiAgent.agent} progress={AiAgent.progress} icon={Ghost} activity={AiAgent.activity} tone="danger"/>
+                    </div>
                 ))
                 }
             </div>
