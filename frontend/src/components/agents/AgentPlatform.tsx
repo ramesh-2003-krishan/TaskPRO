@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-import { Star, MoreHorizontal, LucideIcon } from "lucide-react";
+import { LucideIcon } from "lucide-react";
 import LiquidGlassCard from "../dashboard/LiquidGlassCard";
+import Link from "next/link";
 
 type props = {
     agent : string;
@@ -42,6 +42,7 @@ export type UsageLevel = "High" | "Medium" | "Low";
 export default function AgentPlatform({agent,progress,icon:Icon,activity,tone}:props) {
     const style = toneStyles[tone];
      return (
+      <Link href={`/agents/${agent.toLowerCase()}`}>
         <LiquidGlassCard className="p-5" glowColor={style.glow}>
           <div className="flex items-start justify-between gap-3">
             <span className="text-sm font-medium text-white/70">{agent}</span>
@@ -68,5 +69,6 @@ export default function AgentPlatform({agent,progress,icon:Icon,activity,tone}:p
             </span>
           </div>
         </LiquidGlassCard>
+        </Link>
       );
     }
